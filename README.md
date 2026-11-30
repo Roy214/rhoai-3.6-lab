@@ -3,3 +3,9 @@
 Hands-on notes from testing Red Hat OpenShift AI (RHOAI) 3.6 EA2.
 
 > These are lab notes from a test cluster, not official documentation.
+
+## Contents
+
+| # | Section |
+|---|---|
+| 01 | [Enable MaaS](01-enable-maas/README.md) |
