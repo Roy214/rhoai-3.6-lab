@@ -7,7 +7,6 @@ MaaS features in the OpenShift AI dashboard are enabled in `OdhDashboardConfig`.
 | `modelAsService` | MaaS in the dashboard |
 | `genAiStudio` | Gen AI studio (playground, API keys) |
 | `externalModels` | External models pages |
-| `observabilityDashboard` | MaaS usage dashboard |
 
 ## 3.6 change: maasAuthPolicies is deprecated
 
@@ -21,7 +20,7 @@ The MaaS admin pages (subscriptions, auth policies) work without it. Don't set t
 
 ```bash
 oc patch odhdashboardconfig odh-dashboard-config -n redhat-ods-applications --type=merge \
-  -p '{"spec":{"dashboardConfig":{"modelAsService":true,"genAiStudio":true,"externalModels":true,"observabilityDashboard":true}}}'
+  -p '{"spec":{"dashboardConfig":{"modelAsService":true,"genAiStudio":true,"externalModels":true}}}'
 oc rollout restart deployment/rhods-dashboard -n redhat-ods-applications
 ```
 
@@ -29,7 +28,7 @@ oc rollout restart deployment/rhods-dashboard -n redhat-ods-applications
 
 ```bash
 oc get odhdashboardconfig odh-dashboard-config -n redhat-ods-applications -o jsonpath='{.spec.dashboardConfig}' \
-  | python3 -m json.tool | grep -E 'modelAsService|genAiStudio|externalModels|observabilityDashboard'
+  | python3 -m json.tool | grep -E 'modelAsService|genAiStudio|externalModels'
 ```
 
-All four should be `true`.
+All three should be `true`.

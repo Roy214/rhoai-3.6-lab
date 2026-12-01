@@ -8,11 +8,11 @@ Install the **LeaderWorkerSet** operator from OperatorHub, then wait for it:
 oc wait --for=jsonpath='{.status.state}'=AtLatestKnown subscription/leader-worker-set -n openshift-lws-operator --timeout=300s
 ```
 
-## 2. Install RHCL 1.4.x
+## 2. Install RHCL 1.4.x or 1.5
 
 MaaS uses Red Hat Connectivity Link (RHCL) for authentication (Authorino) and rate limiting (Limitador).
 
-Install the **Red Hat Connectivity Link** operator (version 1.4.x) from OperatorHub.
+Install the **Red Hat Connectivity Link** operator (version 1.4.x or 1.5; tested on 1.5.0) from OperatorHub.
 
 ## 3. Create the Kuadrant namespace
 
