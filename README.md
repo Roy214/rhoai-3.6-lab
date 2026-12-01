@@ -9,3 +9,4 @@ Hands-on notes from testing Red Hat OpenShift AI (RHOAI) 3.6 EA2.
 | # | Section |
 |---|---|
 | 01 | [Enable MaaS](01-enable-maas/README.md) |
+| 02 | [External models: OpenAI](02-external-models/01-openai.md) |
