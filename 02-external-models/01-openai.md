@@ -64,7 +64,7 @@ Expected: the provider and model are `Ready`, and `gpt-4o-mini` appears as a `Re
 
 ## 4. Auth policy and subscription
 
-Both are required: the auth policy grants access through the gateway, and the subscription sets the token limit. Without the policy you get 403; without the subscription, 429.
+Both are required: the auth policy grants access through the gateway, and the subscription sets the token limit. Without the policy you get 403.
 
 ```bash
 cat <<'EOF' | oc apply -f -
