@@ -42,16 +42,12 @@ oc patch dsc default-dsc --type=merge -p '
 Wait about 3 minutes, then check:
 
 ```bash
-oc get dsc default-dsc -o json | jq '.status.components | {ogx, llamastackoperator}'
+oc get ogxs.components.platform.opendatahub.io
 ```
 
-`ogx` should show `Managed`. If it shows `Removed`, restart the operator, wait about 3 minutes, check again, then restart the dashboard:
+Expected: `default-ogx` with `READY True` (`AllDependentsHealthy`).
 
-```bash
-oc rollout restart deployment/rhods-operator -n redhat-ods-operator
-# wait ~3 min and re-check, then:
-oc rollout restart deployment/rhods-dashboard deployment/gen-ai-ui -n redhat-ods-applications
-```
+> On 3.6 EA2, `.status.components.ogx` in the DSC can keep showing `Removed` even when OGX is running. Use the command above instead.
 
 ## 4. Check MaaS is ready
 
