@@ -79,7 +79,7 @@ stringData:
 EOF
 ```
 
-If MaaS was already enabled before this secret existed, restart `maas-api`:
+**Fresh install: skip this** — `maas-api` is only created in step 04. Restart it only if MaaS was already enabled before this secret existed:
 
 ```bash
 oc rollout restart deployment/maas-api -n redhat-ai-gateway-infra

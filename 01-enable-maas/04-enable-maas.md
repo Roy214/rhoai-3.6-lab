@@ -60,3 +60,13 @@ oc get dsc default-dsc -o jsonpath='{.status.conditions[?(@.type=="ModelsAsAServ
 ```
 
 Expected: `True`.
+
+MaaS takes 2–3 minutes to start. Until then the condition is `False` with the message *"modelsAsAService is Managed but deployments are not yet available"*.
+
+Check that `maas-api` is running:
+
+```bash
+oc get deploy maas-api -n redhat-ai-gateway-infra
+```
+
+Expected: `1/1` ready.
