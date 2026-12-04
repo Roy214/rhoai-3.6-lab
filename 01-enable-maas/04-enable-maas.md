@@ -29,25 +29,32 @@ oc patch datasciencecluster default-dsc --type=merge \
 
 ## 3. Switch to OGX (replaces Llama Stack)
 
-The Gen AI studio playground runs on OGX.
+The Gen AI studio playground runs on OGX. Disable Llama Stack first, then enable OGX.
+
+Remove Llama Stack:
 
 ```bash
-oc patch dsc default-dsc --type=merge -p '
-{"spec":{"components":{
-  "llamastackoperator": {"managementState": "Removed"},
-  "ogx": {"managementState": "Managed"}
-}}}'
+oc patch dsc default-dsc --type=merge -p '{"spec":{"components":{"llamastackoperator":{"managementState":"Removed"}}}}'
+```
+
+Wait 1–2 minutes, then enable OGX:
+
+```bash
+oc patch dsc default-dsc --type=merge -p '{"spec":{"components":{"ogx":{"managementState":"Managed"}}}}'
 ```
 
 Wait about 3 minutes, then check:
 
 ```bash
 oc get ogxs.components.platform.opendatahub.io
+oc get dsc default-dsc -o jsonpath='{.status.components.ogx}{"\n"}'
 ```
 
-Expected: `default-ogx` with `READY True` (`AllDependentsHealthy`).
+Expected: `default-ogx` with `READY True`, and `{"managementState":"Managed"}`.
 
-> On 3.6 EA2, `.status.components.ogx` in the DSC can keep showing `Removed` even when OGX is running. Use the command above instead.
+> **3.6 EA2 issue:** if both components are patched at the same time, the DSC can keep reporting `ogx` as `Removed` even though `default-ogx` is `READY True`, and the Gen AI studio playground stays hidden. Restarting `rhods-operator` doesn't help.
+>
+> **Workaround:** `oc edit dsc default-dsc`, set `ogx.managementState` to `Removed` and save, then set it back to `Managed` and save.
 
 ## 4. Check MaaS is ready
 
